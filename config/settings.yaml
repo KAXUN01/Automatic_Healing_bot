@@ -1,0 +1,127 @@
+# Autonomous Healing Bot Configuration
+# Research Project - Group 29, BICT Honors Degree 2025
+
+# System Configuration
+system:
+  name: "Autonomous Healing Bot"
+  version: "1.0.0"
+  environment: "development"  # development, testing, production
+  debug: true
+
+# Data Configuration
+data:
+  raw_data_path: "data/raw"
+  processed_data_path: "data/processed"
+  external_data_path: "data/external"
+  
+  # Dataset configurations
+  datasets:
+    cicddos2019:
+      path: "data/external/CICDDoS2019"
+      format: "csv"
+      features: ["timestamp", "src_ip", "dst_ip", "protocol", "length", "flags"]
+    
+    unsw_nb15:
+      path: "data/external/UNSW-NB15"
+      format: "csv"
+      features: ["srcip", "sport", "dstip", "dsport", "proto", "state", "dur", "sbytes", "dbytes"]
+    
+    kubernetes_logs:
+      path: "data/raw/kubernetes"
+      format: "json"
+      sources: ["api-server", "kubelet", "scheduler", "controller-manager"]
+
+# Model Configuration
+models:
+  anomaly_detection:
+    lstm:
+      sequence_length: 100
+      hidden_units: 128
+      dropout: 0.2
+      epochs: 50
+      batch_size: 32
+    
+    autoencoder:
+      encoding_dim: 64
+      hidden_layers: [128, 64]
+      activation: "relu"
+      epochs: 100
+      batch_size: 64
+    
+    random_forest:
+      n_estimators: 100
+      max_depth: 10
+      min_samples_split: 5
+      random_state: 42
+
+  reinforcement_learning:
+    algorithm: "DQN"  # DQN, PPO, A2C
+    learning_rate: 0.001
+    epsilon_start: 1.0
+    epsilon_end: 0.01
+    epsilon_decay: 0.995
+    memory_size: 10000
+    batch_size: 32
+    target_update: 1000
+
+# Explainability Configuration
+explainability:
+  methods: ["LIME", "SHAP", "Attention"]
+  lime_samples: 1000
+  shap_samples: 100
+  explanation_length: 200
+
+# Monitoring Configuration
+monitoring:
+  metrics:
+    - "cpu_usage"
+    - "memory_usage"
+    - "network_io"
+    - "disk_io"
+    - "response_time"
+  
+  thresholds:
+    cpu_critical: 90
+    memory_critical: 85
+    network_anomaly: 0.8
+    response_time_critical: 5.0
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  timeout: 30
+  cors_origins: ["*"]
+
+# Database Configuration
+database:
+  type: "postgresql"  # postgresql, mysql, sqlite
+  host: "localhost"
+  port: 5432
+  name: "healing_bot"
+  username: "admin"
+  password: "password"
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "results/logs/healing_bot.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# Security Configuration
+security:
+  encryption_key: "your-secret-key-here"
+  jwt_secret: "your-jwt-secret-here"
+  session_timeout: 3600
+  max_login_attempts: 5
+  lockout_duration: 900
+
+# Performance Configuration
+performance:
+  max_concurrent_requests: 100
+  cache_ttl: 300
+  model_cache_size: 10
+  batch_processing_size: 1000
